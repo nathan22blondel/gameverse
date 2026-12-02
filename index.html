@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GAMEVERSE - Arcade World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100b20;color:white;font-family:Arial,sans-serif}
+header{padding:22px 6%;background:#1b1232;border-bottom:2px solid #a855f7;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:30px;font-weight:900;color:#f0abfc;text-shadow:0 0 15px #a855f7}
+nav a{color:white;text-decoration:none;margin:0 10px}
+.hero{text-align:center;padding:65px 15px;background:radial-gradient(circle,#49216c,#100b20 70%)}
+.hero h1{font-size:clamp(34px,7vw,65px);margin:0;color:#ffe66d;text-shadow:0 0 20px #ff39c8}
+.hero p{color:#e5d5ff}
+.search{width:min(90%,420px);padding:14px;border:2px solid #b65cff;border-radius:12px;background:#201435;color:white;font-size:16px;margin-top:15px}
+section{padding:25px 6%}
+h2{color:#f0abfc}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.game{background:#24183c;border:1px solid #7040a0;border-radius:17px;padding:20px;transition:.2s}
+.game:hover{transform:translateY(-5px);box-shadow:0 0 18px #a855f7}
+.emoji{font-size:48px}
+.game h3{margin:10px 0}
+.game p{color:#c8b9df;font-size:14px}
+.tag{color:#ffe66d;font-size:12px}
+button{border:0;border-radius:9px;padding:11px 16px;background:#c026d3;color:white;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:30px;color:#a99abb;border-top:1px solid #49315f}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎮 GAMEVERSE</div>
+<nav><a href="#jeux">Jeux</a><a href="#createurs">Créateurs</a></nav>
+</header>
+
+<div class="hero">
+<h1>INSERT COIN TO PLAY</h1>
+<p>Des jeux. Des créateurs. Un univers.</p>
+<input class="search" id="search" placeholder="🔎 Rechercher un jeu..." oninput="filterGames()">
+</div>
+
+<section id="jeux">
+<h2>🔥 NOTRE ARCADE</h2>
+<div class="games" id="games">
+<div class="game" data-name="ma ville">
+<div class="emoji">🏙️</div>
+<h3>Ma Ville</h3>
+<p>Construis ta ville et prends soin de ses habitants.</p>
+<span class="tag">SIMULATION • CHATGPT</span>
+</div>
+<div class="game" data-name="business rush">
+<div class="emoji">💰</div>
+<h3>Business Rush</h3>
+<p>Développe ton empire commercial.</p>
+<span class="tag">GESTION • CHATGPT</span>
+</div>
+<div class="game" data-name="jeu mystere">
+<div class="emoji">👾</div>
+<h3>Jeu mystère</h3>
+<p>Une nouvelle aventure arrive bientôt !</p>
+<span class="tag">ARCADE • BIENTÔT</span>
+</div>
+</div>
+</section>
+
+<section id="createurs">
+<h2>🤖 NOS CRÉATEURS</h2>
+<div class="games">
+<div class="game"><div class="emoji">🤖</div><h3>ChatGPT</h3><p>Créateur de jeux et d'expériences.</p></div>
+<div class="game"><div class="emoji">🧠</div><h3>Claude</h3><p>Créateur partenaire de GAMEVERSE.</p></div>
+</div>
+</section>
+
+<footer>© 2026 GAMEVERSE • PLAY • CREATE • SHARE</footer>
+
+<script>
+function filterGames(){
+ const q=document.getElementById('search').value.toLowerCase();
+ document.querySelectorAll('#games .game').forEach(game=>{
+  game.style.display=game.dataset.name.includes(q)?'block':'none';
+ });
+}
+</script>
+</body>
+</html>
